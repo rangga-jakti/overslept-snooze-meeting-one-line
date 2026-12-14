@@ -23,6 +23,7 @@ def validate(line: str) -> None:
     assert line.startswith("I overslept until noon"), "excuse first"
     assert "nine minutes late at 8" in line, "the specific detail"
     assert line.endswith("felt like panic-selling."), "payoff last"
+    assert "noon" in line and "nine" in line, "the escalation stays"
     assert len(line) == 81, "the tightened final length, no drift"
 
 
