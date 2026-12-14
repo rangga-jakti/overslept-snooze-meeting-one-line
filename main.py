@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """Write one funny excuse for oversleeping.
 
-The turn is a meeting that the snooze button wins: 47 specific
-minutes of negotiation, and the official record of that meeting
-is nothing but snoring. The payoff word lands last.
+The turn is investor logic applied to a pillow: nine minutes late
+already feels like a loss, so the only rational move is to hold the
+position until noon. Panic-selling lands last.
 """
 
 import os
 from pathlib import Path
 
 LINE = (
-    "The snooze button and I had a 47-minute meeting; "
-    "it won, and the minutes are just my snoring."
+    "I overslept until noon: waking up nine minutes late at 8 "
+    "felt like panic-selling."
 )
 
 
@@ -20,12 +20,10 @@ def validate(line: str) -> None:
     assert "\n" not in line, "the entry must be a single line"
     assert 1 <= len(line) <= 120, "the gate allows 1 to 120 characters"
     assert line.strip() == line and line, "no padding, no empty entry"
-    # The excuse names the culprit and the exact length of the loss.
-    assert line.startswith("The snooze button"), "culprit first"
-    assert "47-minute meeting" in line, "the specific detail"
-    # Meeting minutes become snoring: the fresh turn, payoff last.
-    assert line.endswith("the minutes are just my snoring."), "payoff last"
-    assert len(line) == 93, "the tightened final length, no drift"
+    assert line.startswith("I overslept until noon"), "excuse first"
+    assert "nine minutes late at 8" in line, "the specific detail"
+    assert line.endswith("felt like panic-selling."), "payoff last"
+    assert len(line) == 81, "the tightened final length, no drift"
 
 
 def main() -> None:
